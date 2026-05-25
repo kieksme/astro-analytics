@@ -4,7 +4,18 @@
  * Uses ETA for lightweight HTML templating (Option A: inline template strings).
  */
 
+import { randomBytes } from 'crypto';
 import { Eta } from 'eta';
+
+/** Escape a string for use in HTML attribute values. */
+function escapeHtmlAttr(s: string): string {
+  return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+}
+
+/** Generate a cryptographically random nonce for CSP. */
+function generateNonce(): string {
+  return randomBytes(16).toString('hex');
+}
 
 const eta = new Eta({ useWith: false });
 /** Full dashboard uses custom delimiters so embedded script/JSON can contain <% or %> safely. */
@@ -870,9 +881,8 @@ export function buildDashboardHtml(
   options: BuildDashboardHtmlOptions
 ): string {
   const l10n = options.l10n ?? DEFAULT_DASHBOARD_L10N;
-  const nonce = options.nonce ?? Date.now().toString(36) + Math.random().toString(36).slice(2);
+  const nonce = options.nonce ?? generateNonce();
   const lang = options.lang ?? 'en';
-  const escapeHtmlAttr = (s: string) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   const pageTitle = options.pageTitle ?? l10n.title;
   const payload = { ...data, topPages: Array.isArray(data.topPages) ? data.topPages : [] };
   const dataJson = JSON.stringify(payload);
@@ -937,9 +947,8 @@ export function buildSidebarDashboardHtml(
   options: BuildDashboardHtmlOptions
 ): string {
   const l10n = options.l10n ?? DEFAULT_DASHBOARD_L10N;
-  const nonce = options.nonce ?? Date.now().toString(36) + Math.random().toString(36).slice(2);
+  const nonce = options.nonce ?? generateNonce();
   const lang = options.lang ?? 'en';
-  const escapeHtmlAttr = (s: string) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   const payload = { ...data, topPages: Array.isArray(data.topPages) ? data.topPages : [] };
   const dataJsonSafe = JSON.stringify(payload).replace(/<\/script/gi, '\\u003c/script');
   const scriptL10n = getScriptL10n(l10n);
