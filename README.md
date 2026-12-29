@@ -138,3 +138,7 @@ Translations are provided via `package.nls.*.json` (contributed UI) and `l10n/bu
 ## Installation
 
 Install from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=kieksme.astro-analytics) or from a `.vsix` file (`Cmd+Shift+P` → **"Install from VSIX..."**). To build from source, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Homelab CI runners
+
+General CI jobs run in the `homelab-public` organization runner group. Public repositories never use `homelab-private`. Existing private deployment boundaries are preserved. A matching online runner must be available; otherwise jobs queue. Publishing jobs with provider-specific runner requirements are reviewed separately.
